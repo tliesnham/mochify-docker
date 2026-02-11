@@ -1,5 +1,7 @@
 # Mochify Docker Examples
 
+![Docker Pulls](https://img.shields.io/docker/pulls/mochify/mochify-lite?style=flat-square&color=blue)
+
 This repository serves as a showcase and example configuration for deploying the [mochify/mochify-lite](https://hub.docker.com/r/mochify/mochify-lite) container.
 
 `mochify-lite` is a privacy-first, high-performance image optimization service built with C++ and the Drogon framework. It is designed for high-security infrastructure with a focus on zero-persistence and RAM-only processing.
