@@ -1,0 +1,33 @@
+services:
+  mochify:
+    image: mochify/mochify-lite:latest
+    container_name: mochify-api
+    ports:
+      - "5555:5555"
+    restart: unless-stopped
+    
+    # --read-only: The entire root filesystem is locked
+    read_only: true
+    
+    # --tmpfs: Provides the only writable area (in RAM)
+    tmpfs:
+      - /app/temp_ram_buffer:rw,size=512m,mode=1777,noatime
+      
+    # --security-opt: Prevents privilege escalation
+    security_opt:
+      - no-new-privileges:true
+      
+    # Additional 2026 Hardening
+    cap_drop:
+      - ALL             # Drops all Linux capabilities
+    user: "1000:1000"   # Run as a non-root user (Ensure your Dockerfile supports this)
+    
+    environment:
+      - VIPS_WARNING=0
+      - MAX_CONCURRENCY=4
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
