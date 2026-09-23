@@ -75,7 +75,7 @@ curl -X POST "http://localhost:5555/v1/squish" \
 
 Need more power or don't want to manage infrastructure?
 
-Check out **[Mochify.xyz](https://mochify.xyz)** for our enterprise-grade managed service.
+Check out **[Mochify.app](https://mochify.app)** for our enterprise-grade managed service.
 
 - **Advanced Compression:** Uses Jpegli for superior density and quality.
 - **More Formats:** Support for AVIF, WebP, and JPEG XL (JXL).
